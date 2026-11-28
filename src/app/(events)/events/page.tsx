@@ -1,4 +1,5 @@
 import EventCard from "./_components/EventCard";
+import { IEvent } from "@/types/Event";
 
 
 
@@ -12,7 +13,7 @@ export default async function UpcomingEventsPage() {
     },
   );
 
-  const events = await response.json();
+  const events: IEvent[] = await response.json();
   console.log(events);
 
 

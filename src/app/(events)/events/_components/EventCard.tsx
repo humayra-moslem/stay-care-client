@@ -1,5 +1,5 @@
-
 import Image from "next/image";
+import Link from "next/link";
 import { CalendarDays, MapPin } from "lucide-react";
 
 import {
@@ -11,25 +11,16 @@ import {
 } from "@/components/ui/card";
 
 import { Badge } from "@/components/ui/badge";
-
-interface Event {
-  _id: string;
-  title: string;
-  description: string;
-  type: string;
-  date: string;
-  location: string;
-  thumbnailUrl?: string;
-}
+import { Button } from "@/components/ui/button";
+import { IEvent } from "@/types/Event";
 
 interface EventCardProps {
-  event: Event;
+  event: IEvent;
 }
 
 export default function EventCard({ event }: EventCardProps) {
   return (
     <Card className="group overflow-hidden rounded-2xl border border-green-100 bg-white py-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-
       {/* Thumbnail */}
       <div className="relative h-52 w-full overflow-hidden bg-green-50">
         {event.thumbnailUrl ? (
@@ -63,7 +54,6 @@ export default function EventCard({ event }: EventCardProps) {
       </CardHeader>
 
       <CardContent className="space-y-3 px-5 pb-5">
-
         <div className="flex items-center gap-3 text-sm text-gray-600">
           <CalendarDays className="size-4 text-green-700" />
           {new Date(event.date).toLocaleDateString("en-US", {
@@ -78,6 +68,13 @@ export default function EventCard({ event }: EventCardProps) {
           <span className="line-clamp-1">{event.location}</span>
         </div>
 
+        <Button
+          className="w-full bg-green-700 text-white hover:bg-green-800"
+          nativeButton={false}
+          render={<Link href={`/events/${event._id}`} />}
+        >
+          View Details
+        </Button>
       </CardContent>
     </Card>
   );
