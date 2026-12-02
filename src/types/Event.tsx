@@ -6,4 +6,6 @@ export interface IEvent {
   date: string;
   location: string;
   thumbnailUrl?: string;
+  ownerId?: string;
+  ownerEmail?: string;
 }

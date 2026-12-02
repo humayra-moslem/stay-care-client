@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { CalendarDays, CheckCircle2, MapPin, PawPrint } from "lucide-react";
 import { toast } from "@/components/ui/toast";
+import { useSession } from "@/lib/auth-client";
 
 const eventTypes = [
   "Pet meetup",
@@ -13,6 +14,7 @@ const eventTypes = [
 ];
 
 export default function CreateEventPage() {
+  const { data: session } = useSession();
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -23,7 +25,11 @@ export default function CreateEventPage() {
 
     const formData = new FormData(form);
 
-    const createEvents = Object.fromEntries(formData.entries());
+    const createEvents = {
+      ...Object.fromEntries(formData.entries()),
+      ownerId: session?.user?.id,
+      ownerEmail: session?.user?.email,
+    };
 
     const result = await fetch(
       `${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/events`,
