@@ -16,12 +16,18 @@ export default function SignInPage() {
     setLoading(true);
 
     const formData = new FormData(e.currentTarget);
+    const callbackUrl = new URLSearchParams(window.location.search).get(
+      "callbackUrl",
+    );
+    const safeCallbackUrl = callbackUrl?.startsWith("/")
+      ? callbackUrl
+      : "/";
 
     try {
       const result = await signIn.email({
         email: formData.get("email") as string,
         password: formData.get("password") as string,
-        callbackURL: "/",
+        callbackURL: safeCallbackUrl,
       });
 
       if (result.error) {
@@ -94,7 +100,7 @@ export default function SignInPage() {
         </form>
 
         <div className="mt-6 text-center text-sm text-[#56616f]">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <Link
             href="/register"
             className="font-bold text-[#f27d52] hover:text-[#e46238]"
