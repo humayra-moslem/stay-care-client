@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 
 import { signOut, useSession } from "@/lib/auth-client";
@@ -16,16 +16,33 @@ import {
   Menu,
   PawPrint,
   ShieldCheck,
-  // UserRound,
+  Moon,
+  Sun,
+  UserRound,
   X,
 } from "lucide-react";
 
 const protectedLinks = [
-  // { label: "User Account", href: "/profile", icon: UserRound },
+  { label: "User Account", href: "/profile", icon: UserRound },
   { label: "Create Event", href: "/events/create", icon: ShieldCheck },
   { label: "Manage Events", href: "/events/manage", icon: ShieldCheck },
   { label: "Joined Events", href: "/events/joined", icon: ShieldCheck },
 ];
+
+const themeChangeEvent = "staycare-theme-change";
+
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener(themeChangeEvent, callback);
+  return () => window.removeEventListener(themeChangeEvent, callback);
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
 
 export function Navbar() {
   const router = useRouter();
@@ -35,6 +52,28 @@ export function Navbar() {
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [logoutError, setLogoutError] = useState("");
+  const isDark = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("staycare-theme");
+    const shouldUseDark =
+      savedTheme === "dark" ||
+      (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+    document.documentElement.classList.toggle("dark", shouldUseDark);
+    window.dispatchEvent(new Event(themeChangeEvent));
+  }, []);
+
+  const toggleTheme = () => {
+    const nextIsDark = !getThemeSnapshot();
+    document.documentElement.classList.toggle("dark", nextIsDark);
+    window.localStorage.setItem("staycare-theme", nextIsDark ? "dark" : "light");
+    window.dispatchEvent(new Event(themeChangeEvent));
+  };
 
   const isLoggedIn = !!session?.user;
 
@@ -175,6 +214,7 @@ export function Navbar() {
               </details>
             </>
           )}
+          <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -274,9 +314,38 @@ export function Navbar() {
                 </button>
               </>
             )}
+
+            <ThemeToggle isDark={isDark} onToggle={toggleTheme} mobile />
           </div>
         </div>
       )}
     </header>
+  );
+}
+
+function ThemeToggle({
+  isDark,
+  onToggle,
+  mobile = false,
+}: {
+  isDark: boolean;
+  onToggle: () => void;
+  mobile?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      className={
+        mobile
+          ? "flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-[#293241] hover:bg-orange-50 dark:text-slate-100 dark:hover:bg-slate-800"
+          : "inline-flex size-10 items-center justify-center rounded-xl border border-stone-200 text-[#293241] transition hover:border-[#f27d52] hover:bg-orange-50 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800"
+      }
+    >
+      {isDark ? <Sun size={18} /> : <Moon size={18} />}
+      {mobile && (isDark ? "Light theme" : "Dark theme")}
+    </button>
   );
 }

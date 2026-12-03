@@ -1,7 +1,19 @@
+
 import { createAuthClient } from "better-auth/react";
+import { jwtClient } from "better-auth/client/plugins";
 
 export const authClient = createAuthClient({
   baseURL: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/api/auth`,
+
+  plugins: [
+    jwtClient(),
+  ],
 });
 
-export const { signIn, signUp, signOut, useSession } = authClient;
+export const {
+  signIn,
+  signUp,
+  signOut,
+  updateUser,
+  useSession,
+} = authClient;

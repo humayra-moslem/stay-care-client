@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { CalendarDays, CheckCircle2, MapPin, PawPrint } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 import { useSession } from "@/lib/auth-client";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const eventTypes = [
   "Pet meetup",
@@ -16,27 +17,44 @@ const eventTypes = [
 export default function CreateEventPage() {
   const { data: session } = useSession();
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const minimumEventDate = new Date();
+  minimumEventDate.setDate(minimumEventDate.getDate() + 1);
+  const minimumEventDateValue = [
+    minimumEventDate.getFullYear(),
+    String(minimumEventDate.getMonth() + 1).padStart(2, "0"),
+    String(minimumEventDate.getDate()).padStart(2, "0"),
+  ].join("-");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setIsSubmitted(true);
 
     const form = e.currentTarget;
 
     const formData = new FormData(form);
+    const eventDate = formData.get("date") as string;
+
+    if (!eventDate || eventDate < minimumEventDateValue) {
+      toast.add({
+        title: "Invalid event date",
+        description: "Please choose a date in the future.",
+        type: "error",
+      });
+      return;
+    }
 
     const createEvents = {
       ...Object.fromEntries(formData.entries()),
       ownerId: session?.user?.id,
       ownerEmail: session?.user?.email,
     };
-
+   const token = await getTokenFromClient();
     const result = await fetch(
       `${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/events`,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(createEvents),
       },
@@ -46,6 +64,7 @@ export default function CreateEventPage() {
     console.log(result);
 
     if (data.acknowledged) {
+      setIsSubmitted(true);
       toast.add({
         title: " added successfully",
         description: "Your facility has been added to the platform.",
@@ -174,6 +193,7 @@ export default function CreateEventPage() {
                       id="event-date"
                       name="date"
                       type="date"
+                      min={minimumEventDateValue}
                       required
                       className="h-11 w-full rounded-xl border border-stone-200 bg-[#fffdf9] pl-10 pr-3.5 text-sm text-[#293241] outline-none transition focus:border-[#f27d52] focus:ring-3 focus:ring-orange-100"
                     />

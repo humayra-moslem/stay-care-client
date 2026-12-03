@@ -1,21 +1,28 @@
+import { getTokenFromServer } from "@/lib/getTokenFromServer";
 import EventCard from "./_components/EventCard";
 import { IEvent } from "@/types/Event";
 
 
 
-
+const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_BASE_URL  || "http://localhost:5000";
 
 export default async function UpcomingEventsPage() {
+  const token = await getTokenFromServer();
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/events`,
+    `${SERVER_URL}/events`,
     {
       cache: "no-store",
+      headers: token
+        ? { authorization: `Bearer ${token}` }
+        : undefined,
     },
   );
 
-  const events: IEvent[] = await response.json();
-  console.log(events);
+  if (!response.ok && response.status !== 401) {
+    throw new Error(`Failed to fetch events: ${response.status}`);
+  }
 
+  const events: IEvent[] = response.status === 401 ? [] : await response.json();
 
   return (
     <div>

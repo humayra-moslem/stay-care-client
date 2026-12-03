@@ -66,6 +66,11 @@ export default function ManageEventsPage() {
 
   function startEditing(event: IEvent) {
     setEditing(event);
+    toast.add({
+      title: "Editing event",
+      description: `Update the details for ${event.title}.`,
+      type: "info",
+    });
     setForm({
       title: event.title,
       description: event.description,
