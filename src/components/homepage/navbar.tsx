@@ -147,7 +147,16 @@ export function Navbar() {
               <details className="group relative">
                 <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full p-1 outline-none transition hover:bg-orange-50 [&::-webkit-details-marker]:hidden">
                   <span className="flex size-12 items-center justify-center rounded-full border-2 border-[#f9c784] bg-[#fff0df] text-[#e46238]">
-                    <Dog size={25} />
+                    {user?.image ? (
+                      <span
+                        className="size-full rounded-full bg-cover bg-center"
+                        style={{ backgroundImage: `url(${user.image})` }}
+                        role="img"
+                        aria-label={`${user.name || "User"}'s profile picture`}
+                      />
+                    ) : (
+                      <Dog size={25} aria-hidden="true" />
+                    )}
                   </span>
 
                   <div className="hidden text-left xl:block">
@@ -254,7 +263,16 @@ export function Navbar() {
                 {/* User Information */}
                 <div className="flex items-center gap-3 rounded-xl bg-orange-50 p-3">
                   <span className="flex size-11 items-center justify-center rounded-full bg-[#fff0df] text-[#e46238]">
-                    <Dog size={23} />
+                    {user?.image ? (
+                      <span
+                        className="size-full rounded-full bg-cover bg-center"
+                        style={{ backgroundImage: `url(${user.image})` }}
+                        role="img"
+                        aria-label={`${user.name || "User"}'s profile picture`}
+                      />
+                    ) : (
+                      <Dog size={23} aria-hidden="true" />
+                    )}
                   </span>
 
                   <div className="min-w-0">
