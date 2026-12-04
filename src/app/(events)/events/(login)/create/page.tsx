@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
 import { CalendarDays, CheckCircle2, MapPin, PawPrint } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 import { useSession } from "@/lib/auth-client";
@@ -15,6 +16,7 @@ const eventTypes = [
 ];
 
 export default function CreateEventPage() {
+  const router = useRouter();
   const { data: session } = useSession();
   const [isSubmitted, setIsSubmitted] = useState(false);
   const minimumEventDate = new Date();
@@ -32,6 +34,7 @@ export default function CreateEventPage() {
 
     const formData = new FormData(form);
     const eventDate = formData.get("date") as string;
+    const ownerEmail = session?.user?.email;
 
     if (!eventDate || eventDate < minimumEventDateValue) {
       toast.add({
@@ -42,35 +45,52 @@ export default function CreateEventPage() {
       return;
     }
 
+    if (!ownerEmail) {
+      toast.add({
+        title: "Sign in required",
+        description: "Please sign in before creating an event.",
+        type: "error",
+      });
+      return;
+    }
+
     const createEvents = {
       ...Object.fromEntries(formData.entries()),
       ownerId: session?.user?.id,
-      ownerEmail: session?.user?.email,
+      ownerEmail,
     };
-   const token = await getTokenFromClient();
-    const result = await fetch(
-      `${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/events`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          authorization: `Bearer ${token}`,
+    try {
+      const token = await getTokenFromClient();
+      const result = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/events`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(createEvents),
         },
-        body: JSON.stringify(createEvents),
-      },
-    );
-    const data = await result.json();
-    console.log(data);
-    console.log(result);
+      );
+      const data = await result.json();
 
-    if (data.acknowledged) {
+      if (!result.ok || !data.acknowledged) {
+        throw new Error("Event creation failed");
+      }
+
       setIsSubmitted(true);
       toast.add({
-        title: " added successfully",
-        description: "Your facility has been added to the platform.",
+        title: "Event created successfully",
+        description: "Redirecting to upcoming events...",
         type: "success",
-       
-      });;
+      });
+      window.setTimeout(() => router.push("/events"), 1500);
+    } catch {
+      toast.add({
+        title: "Could not create event",
+        description: "Please try again in a moment.",
+        type: "error",
+      });
     }
   }
 
@@ -109,10 +129,10 @@ export default function CreateEventPage() {
               </p>
               <button
                 type="button"
-                onClick={() => setIsSubmitted(false)}
+                onClick={() => router.push("/events")}
                 className="mt-7 rounded-xl bg-[#f27d52] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#e46238] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f27d52]"
               >
-                Create another event
+                Upcoming Events
               </button>
             </div>
           ) : (
