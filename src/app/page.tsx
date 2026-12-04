@@ -16,7 +16,7 @@ export default function Home() {
     <div>
 
       <Banner />
-      <UpcomingEventsPage/>
+      <UpcomingEventsPage limit={6} />
       
        <Feature/>
       <Galleryimage/>

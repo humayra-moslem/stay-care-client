@@ -6,10 +6,22 @@ import { IEvent } from "@/types/Event";
 
 const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_BASE_URL  || "http://localhost:5000";
 
-export default async function UpcomingEventsPage() {
+interface UpcomingEventsPageProps {
+  limit?: number;
+}
+
+export default async function UpcomingEventsPage({
+  limit,
+}: UpcomingEventsPageProps) {
   const token = await getTokenFromServer();
+  const eventsUrl = new URL(`${SERVER_URL}/events`);
+
+  if (limit) {
+    eventsUrl.searchParams.set("limit", String(limit));
+  }
+
   const response = await fetch(
-    `${SERVER_URL}/events`,
+    eventsUrl,
     {
       cache: "no-store",
       headers: token
