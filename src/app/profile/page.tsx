@@ -11,6 +11,7 @@ export default function ProfilePage() {
   const router = useRouter();
   const { data: session, isPending } = useSession();
   const [isSaving, setIsSaving] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -26,6 +27,7 @@ export default function ProfilePage() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     setIsSaving(true);
+    setIsSaved(false);
     setMessage("");
     setError("");
 
@@ -41,6 +43,7 @@ export default function ProfilePage() {
       }
 
       setMessage("Profile updated successfully.");
+      setIsSaved(true);
     } catch {
       setError("Unable to update your profile. Please try again.");
     } finally {
@@ -78,6 +81,7 @@ export default function ProfilePage() {
             id="profile-name"
             name="name"
             defaultValue={session.user.name ?? ""}
+            onChange={() => setIsSaved(false)}
             required
             className="h-11 w-full rounded-xl border border-stone-200 bg-[#fffdf9] px-3.5 text-sm outline-none focus:border-[#f27d52] focus:ring-3 focus:ring-orange-100"
           />
@@ -105,6 +109,7 @@ export default function ProfilePage() {
             name="image"
             type="url"
             defaultValue={session.user.image ?? ""}
+            onChange={() => setIsSaved(false)}
             placeholder="https://example.com/avatar.jpg"
             className="h-11 w-full rounded-xl border border-stone-200 bg-[#fffdf9] px-3.5 text-sm outline-none focus:border-[#f27d52] focus:ring-3 focus:ring-orange-100"
           />
@@ -123,7 +128,7 @@ export default function ProfilePage() {
           disabled={isSaving}
           className="w-full rounded-xl bg-[#f27d52] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#e46238] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isSaving ? "Saving..." : "Save changes"}
+          {isSaving ? "Saving..." : isSaved ? "Done" : "Save changes"}
         </button>
       </form>
     </main>
