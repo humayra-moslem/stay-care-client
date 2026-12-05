@@ -13,24 +13,7 @@ export default async function JoinedEventsPage() {
     redirect("/sign-in?callbackUrl=/events/joined");
   }
 
-  // const response = await fetch(
-  //   `${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/events/joined`,
-  //   {
-  //     cache: "no-store",
-  //   },
-  // );
-
-  // if (!response.ok) {
-  //   throw new Error("Failed to fetch joined events");
-  // }
-
-  // const joinedEvents: JoinedEvent[] = await response.json();
-//  const response = await fetch(
-//   `${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/events/joined?email=${encodeURIComponent(session.user.email)}`,
-//   {
-//     cache: "no-store",
-//   },
-// );
+ 
 const response = await fetch(
   `${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/events/joined?email=${encodeURIComponent(session.user.email)}`,
   {

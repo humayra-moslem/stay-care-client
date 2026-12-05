@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signUp } from "@/lib/auth-client";
 import Swal from "sweetalert2";
-import { PawPrint, UserRound, Mail, Image, Lock } from "lucide-react";
+import { PawPrint, UserRound, Mail, Image as ImageIcon, Lock } from "lucide-react";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -84,7 +84,7 @@ export default function RegisterPage() {
       router.push("/");
       router.refresh();
 
-    } catch (error) {
+    } catch {
       await Swal.fire({
         icon: "error",
         title: "Oops!",
@@ -172,7 +172,7 @@ export default function RegisterPage() {
             </label>
 
             <div className="relative">
-              <Image
+              <ImageIcon
                 size={18}
                 className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400"
               />
