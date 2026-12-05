@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StayCare 🐾
 
-## Getting Started
+**A kinder community for every paw.**
 
-First, run the development server:
+StayCare is a community-driven platform dedicated to helping stray cats and dogs. It connects animal lovers and volunteers to organize events, provide essential services, and improve the lives of stray animals.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+🌐 **Live Website:** [https://staycare-client.vercel.app](https://staycare-client.vercel.app)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ✨ Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **User Authentication:** Users can securely register and log in to their accounts.
+- **Create Events:** Logged-in users can create animal welfare events by providing event details, images, locations, and dates.
+- **Manage Events:** Event organizers can view, update, and manage the events they have created.
+- **Join Events:** Users can explore upcoming events and join activities to support stray animals.
+- **Protected Routes:** Private pages and features are accessible only to authenticated users.
+- **Responsive Design:** Enjoy a smooth and user-friendly experience on desktop, tablet, and mobile devices.
 
-## Learn More
+## 🐱 Services We Provide
 
-To learn more about Next.js, take a look at the following resources:
+- **Animal Feeding:** Organize feeding programs to provide food and clean water for stray animals.
+- **Vaccination Support:** Arrange vaccination campaigns to help protect stray animals from diseases.
+- **Adoption Support:** Create opportunities for stray cats and dogs to find loving and responsible homes.
+- **Community Volunteering:** Connect animal lovers and volunteers who want to help animals in need.
+- **Animal Welfare Events:** Organize and participate in community activities focused on stray animal care.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ⚙️ How It Works
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Create an Account:** Register with your name, email, photo URL, and password.
+2. **Sign In:** Log in to access personalized features and protected pages.
+3. **Explore Events:** Browse upcoming animal welfare events and view their details.
+4. **Join an Event:** Choose an event and participate in activities that help stray animals.
+5. **Create Your Own Event:** Organize feeding, vaccination, adoption, or other animal welfare activities.
+6. **Manage Your Events:** View and manage the events you have created.
 
-## Deploy on Vercel
+## 🛠️ Technology Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Layer          | Technologies                                |
+| -------------- | ------------------------------------------- |
+| Frontend       | Next.js, React.js, TypeScript, Tailwind CSS |
+| Backend        | Node.js, Express.js                         |
+| Database       | MongoDB                                     |
+| Authentication | JWT-based authentication                    |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🎯 Project Goal
+
+StayCare aims to build a caring community where everyone can contribute to the well-being of stray animals. Through community events, volunteering, feeding, vaccination, and adoption support, we believe every small act of kindness can make a big difference.
+
+---
+
+**Every stray deserves love, care, and a safe home. ❤️**
